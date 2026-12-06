@@ -81,7 +81,7 @@ function renderBotes() {
     shown++;
     const a = document.createElement("a");
     a.className = "card";
-    a.href = `/challenge.html?id=${encodeURIComponent(c.id)}`;
+    a.href = `/challenge?id=${encodeURIComponent(c.id)}`;
     a.innerHTML = `
       <div class="card-top">
         <span class="no">No.${String(state.drop.challenges.indexOf(c) + 1).padStart(2, "0")} · ${c.tag}</span>
