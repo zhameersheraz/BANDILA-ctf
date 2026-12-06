@@ -22,7 +22,7 @@ const RAMP = ["--hot-1", "--hot-2", "--hot-3", "--hot-4", "--hot-5"];
 
 const state = {
   drop: null,
-  dial: 1,
+  dial: 2,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -93,6 +93,13 @@ function renderBotes() {
       <div class="points"><b>${c.points}</b><span>puntos</span></div>
     `;
     grid.appendChild(a);
+  }
+
+  if (shown === 0) {
+    const note = document.createElement("div");
+    note.className = "card locked";
+    note.innerHTML = `<h3>Wala pang bote</h3><p class="quote">Ang init na ito ay mas mababa kaysa sa pinakababa. Igalaw ang panulat.</p>`;
+    grid.appendChild(note);
   }
 
   $("boteCount").textContent =
