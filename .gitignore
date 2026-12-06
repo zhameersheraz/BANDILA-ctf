@@ -6,3 +6,6 @@ dev*.log
 *.log.err
 *.log
 
+__pycache__/
+tail.log.err
+
