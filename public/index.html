@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PASOK · weekly CTF for the Philippines</title>
+<meta name="description" content="One batch of challenges every week, built from techniques that were solved in real Philippine CTFs. Solve them, climb the board, read the write-up when the batch closes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9v14L16 30 3 23V9z" fill="#ffd400" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 12h12l-9 9h9" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PASOK
+    </a>
+    <nav>
+      <a href="#bote">Mga bote</a>
+      <a href="#init">Init</a>
+      <a href="#live">Live</a>
+      <a href="#kwento">Kwento</a>
+      <a href="#pasok">I-submit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="sticker">Lote 001 · Linggo 1 · 450 puntos</span>
+      <h1>Pasok<span class="hot">.</span></h1>
+      <p class="lede">
+        Isang batch ng <strong>3 challenges</strong> kada linggo, gawa mula sa mga teknikang
+        nasolved sa mga tunay na CTF sa Pilipinas. Walang bayad, walang account, isang flag
+        kada challenge. Kapag maisara ang linggo, nakikita ang write-up.
+      </p>
+      <p class="lede">
+        <strong>Isang flag, isang linggo.</strong> One flag, one week.
+      </p>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 320 320" aria-label="A smiling flag" role="img">
+        <path d="M36 232c-14 0-24 9-24 20s10 20 24 20h150c14 0 24-9 24-20s-10-20-24-20z" fill="#121212"/>
+        <rect x="60" y="60" width="12" height="190" rx="6" fill="#121212"/>
+        <path d="M72 68c34-16 62 14 96-2s58 10 84-8v104c-26 18-50-8-84 8s-62-14-96 2z" fill="#ffd400" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="118" cy="108" r="6.5" fill="#121212"/>
+        <circle cx="166" cy="104" r="6.5" fill="#121212"/>
+        <path d="M124 132c9 10 24 9 32-2" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="98" cy="126" r="7" fill="#ff85c0" opacity="0.85"/>
+        <circle cx="186" cy="124" r="7" fill="#ff85c0" opacity="0.85"/>
+        <path d="M238 96l14-14 14 14-14 14z" fill="#2fb8b0" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M26 108c22-16 40 12 60-2" fill="none" stroke="#121212" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track" id="ticker"></div>
+</div>
+
+<section class="dial-section" id="init">
+  <div class="wrap">
+    <div class="dial">
+      <h2>Gaano ang init?</h2>
+      <p>
+        Igalaw ang panulat. Naiiihaw ang kulay ng pahina, nagiging matigas ang titik,
+        at nagbabago ang listahan ng mga bote: ang mga hamak lang ang makikita.
+      </p>
+      <p>
+        Drag the dial. The page heats up with it and the catalogue shows the
+        challenges up to the heat you can handle.
+      </p>
+      <span class="dial-read" id="dialRead">Init 2 · mainit pa</span>
+      <div class="heat-scale" id="heatScale" aria-hidden="true"></div>
+      <input id="dial" type="range" min="1" max="10" value="2" step="1"
+             aria-label="Heat level, one to ten" />
+    </div>
+    <div>
+      <svg viewBox="0 0 120 240" style="width:110px" aria-hidden="true" id="dialArt">
+        <rect x="34" y="16" width="52" height="150" rx="26" fill="#fff7e6" stroke="#121212" stroke-width="5"/>
+        <rect id="dialFill" x="38" y="120" width="44" height="42" rx="20" fill="#ffd400"/>
+        <circle cx="60" cy="196" r="26" fill="#2fb8b0" stroke="#121212" stroke-width="5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="bote">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ang mga bote</span>
+      <h2>Lote 001</h2>
+      <span class="eyebrow" id="boteCount">3 na bote</span>
+    </div>
+    <div class="grid" id="boteGrid"></div>
+  </div>
+</section>
+
+<section class="live" id="live">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Live</span>
+      <h2>Sinolve na agad</h2>
+    </div>
+    <div class="grid" id="feed">
+      <div class="empty">Wala pang naka-solve. Akin ang una.</div>
+    </div>
+    <div class="section-head" style="padding-top:34px">
+      <span class="eyebrow">Leaderboard</span>
+    </div>
+    <table class="board">
+      <thead>
+        <tr><th>#</th><th>Handle</th><th>Nasolve</th><th style="text-align:right">Puntos</th></tr>
+      </thead>
+      <tbody id="board">
+        <tr><td colspan="4" class="empty">Wala pang naka-solve.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="story" id="kwento">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ang kwento</span>
+      <h2>Bakit may PASOK</h2>
+    </div>
+    <p>
+      Nagsimula ito sa isang sulat na "Paano ba ako mag-aapply ng patch sa kapitbahay
+      na nag-aabiso sa amin na may leak?". Walang malinaw na sagot, kaya ginawa na lang
+      ng isang site na may kalkulator.
+    </p>
+    <p>
+      It started with one client asking how to apply a patch after their vendor said
+      there had been a leak. There was no clear answer, so it turned into a site with
+      a calculator on it. That site is what this one is, only the questions are
+      better and the answers cost nothing.
+    </p>
+    <p class="pull">
+      Isang lingo, tatlong bote, isang write-up pagkatapos.
+    </p>
+    <p>
+      Ang bawat bote ay gawa mula sa isang teknikang nasolve sa isang tunay na CTF.
+      Walang ibang binabasa, walang kopya, walang orihinal na, unlike sa halos lahat ng
+      iba pang site ng pagsasanay, ang mga challenge dito ay bagong ginagawa kada
+      linggo at ang write-up ay ang mismong paglutas.
+    </p>
+    <p>
+      Every bottle comes from a technique that was solved in a real CTF. Nothing is
+      copied, nothing is rehosted. The challenges are generated fresh each week and
+      the write-up that comes after is the actual solve, with the terminal output
+      included.
+    </p>
+  </div>
+</section>
+
+<section class="submit" id="pasok">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">I-submit</span>
+      <h2>Pasok ang flag</h2>
+    </div>
+    <form class="flag" id="flagForm">
+      <label for="challenge">Anong bote</label>
+      <select id="challenge" name="challenge"></select>
+      <label for="handle">Iyong handle</label>
+      <input id="handle" name="handle" placeholder="halimbawa: zham" autocomplete="off" />
+      <label for="flag">Ang flag</label>
+      <input id="flag" name="flag" placeholder="PASOK{...}" autocomplete="off" spellcheck="false" />
+      <button class="go" type="submit">Pasok</button>
+      <div class="verdict" id="verdict">Hint: ang flag ay nasa loob ng linggo, hindi sa bote.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>PASOK · Linggo 001 · 2026</span>
+    <span>Ginawa ni zham · Isang flag kada linggo</span>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

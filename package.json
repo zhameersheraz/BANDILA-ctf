@@ -1,0 +1,10 @@
+{
+  "name": "pasok-ctf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PASOK, a weekly CTF league for the Philippines",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

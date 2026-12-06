@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bote · PASOK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9v14L16 30 3 23V9z" fill="#ffd400" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 12h12l-9 9h9" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PASOK
+    </a>
+    <nav>
+      <a href="/#bote">Mga bote</a>
+      <a href="/#init">Init</a>
+      <a href="/#live">Live</a>
+      <a href="/#pasok">I-submit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="sticker" id="tag">Bote</span>
+      <h1 id="title">PASOK</h1>
+      <p class="lede" id="blurb"></p>
+    </div>
+    <div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="challenge-body">
+      <div class="puzzle" id="puzzle"></div>
+      <div>
+        <div class="section-head" style="padding-top:0">
+          <span class="eyebrow">Paano</span>
+          <h2 id="howTitle">Paano ito</h2>
+        </div>
+        <div class="howto">
+          <p id="how"></p>
+          <p id="best"></p>
+        </div>
+        <form class="flag" id="flagForm">
+          <label for="handle">Iyong handle</label>
+          <input id="handle" name="handle" placeholder="halimbawa: zham" autocomplete="off" />
+          <label for="flag">Ang flag</label>
+          <input id="flag" name="flag" placeholder="PASOK{...}" autocomplete="off" spellcheck="false" />
+          <button class="go" type="submit">Pasok</button>
+          <div class="verdict" id="verdict"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>PASOK · Linggo 001 · 2026</span>
+    <span>Ginawa ni zham · Isang flag kada linggo</span>
+  </div>
+</footer>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+const $ = (x) => document.getElementById(x);
+
+function puzzleHtml(c) {
+  const d = c.data;
+  if (d.cipher_b32) {
+    return `
+      <div class="label">Ciphertext, base32</div>
+      <pre>${d.cipher_b32}</pre>
+      <div class="label">Susi</div>
+      <pre>${d.key}</pre>
+      <div class="label">Alpabeto</div>
+      <pre>${d.alphabet}</pre>`;
+  }
+  if (d.n_hex) {
+    return `
+      <div class="label">n</div>
+      <pre>${d.n_hex}</pre>
+      <div class="label">c = m^${d.e} mod n</div>
+      <pre>${d.c_hex}</pre>
+      <div class="label">e</div>
+      <pre>${d.e}</pre>`;
+  }
+  if (d.cipher_hex) {
+    return `
+      <div class="label">Ciphertext, hex</div>
+      <pre>${d.cipher_hex}</pre>
+      <div class="label">Ang unang bytes ng menshe, naka-encrypt din</div>
+      <pre>${d.crib_cipher_hex}</pre>
+      <div class="label">Haba ng susi</div>
+      <pre>${d.key_length}</pre>`;
+  }
+  return "";
+}
+
+async function boot() {
+  const drop = await fetch("/data/drop.json").then((r) => r.json());
+  const c = drop.challenges.find((x) => x.id === id);
+  if (!c) {
+    $("title").textContent = "WALANG BOTE";
+    return;
+  }
+  document.title = `${c.title} · PASOK`;
+  $("tag").textContent = `No.${drop.challenges.indexOf(c) + 1} · ${c.tag} · init ${c.heat}`;
+  $("title").textContent = c.title;
+  $("blurb").textContent = c.blurb;
+  $("how").textContent = c.how;
+  $("best").textContent = `Best on: ${c.bestOn}. ${c.points} puntos.`;
+  $("puzzle").innerHTML = puzzleHtml(c);
+
+  $("flagForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const verdict = $("verdict");
+    verdict.className = "verdict";
+    verdict.textContent = "Sinusuri...";
+    try {
+      const res = await fetch("/api/solve", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          id: c.id,
+          handle: $("handle").value.trim(),
+          flag: $("flag").value,
+        }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        verdict.className = "verdict ok";
+        verdict.textContent = `Pasok. +${data.points} puntos.`;
+        $("flag").value = "";
+      } else if (data.error) {
+        verdict.className = "verdict bad";
+        verdict.textContent = data.error;
+      } else {
+        verdict.className = "verdict bad";
+        verdict.textContent = "Hindi. Subukan ulit.";
+      }
+    } catch {
+      verdict.className = "verdict bad";
+      verdict.textContent = "Hindi makausap ang server.";
+    }
+  });
+}
+
+boot();
+</script>
+</body>
+</html>
