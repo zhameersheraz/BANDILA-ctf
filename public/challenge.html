@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bote · BANDILA</title>
+<title>Bottle · BANDILA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -19,10 +19,10 @@
       BANDILA
     </a>
     <nav>
-      <a href="/#bote">Mga bote</a>
-      <a href="/#init">Init</a>
+      <a href="/#bote">Bottles</a>
+      <a href="/#init">Heat</a>
       <a href="/#live">Live</a>
-      <a href="/#submit">I-submit</a>
+      <a href="/#submit">Submit</a>
     </nav>
   </div>
 </header>
@@ -30,7 +30,7 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="sticker" id="tag">Bote</span>
+      <span class="sticker" id="tag">Bottle</span>
       <h1 id="title">BANDILA</h1>
       <p class="lede" id="blurb"></p>
     </div>
@@ -45,19 +45,19 @@
       <div>
         <div class="section-head" style="padding-top:0">
           <span class="eyebrow">Paano</span>
-          <h2 id="howTitle">Paano ito</h2>
+          <h2 id="howTitle">How to do it</h2>
         </div>
         <div class="howto">
           <p id="how"></p>
           <p id="best"></p>
         </div>
         <form class="flag" id="flagForm">
-          <label for="handle">Iyong handle</label>
-          <input id="handle" name="handle" placeholder="halimbawa: zham" autocomplete="off" />
-          <label for="flag">Ang flag</label>
+          <label for="handle">Your handle</label>
+          <input id="handle" name="handle" placeholder="for example zham" autocomplete="off" />
+          <label for="flag">The flag</label>
           <input id="flag" name="flag" placeholder="BANDILA{...}" autocomplete="off" spellcheck="false" />
-          <button class="go" type="submit">Pasok</button>
-          <div class="verdict" id="verdict"></div>
+          <button class="go" type="submit">Submit</button>
+          <div class="verdict" id="verdict">Hint: the flag looks like BANDILA{...}.</div>
         </form>
       </div>
     </div>
@@ -66,8 +66,8 @@
 
 <footer>
   <div class="wrap">
-    <span>BANDILA · Linggo 001 · 2026</span>
-    <span>Ginawa ni zham · Isang flag kada linggo</span>
+    <span>BANDILA · Week 001 · 2026</span>
+    <span>Made by zham · One flag a week</span>
   </div>
 </footer>
 
@@ -81,9 +81,9 @@ function puzzleHtml(c) {
     return `
       <div class="label">Ciphertext, base32</div>
       <pre>${d.cipher_b32}</pre>
-      <div class="label">Susi</div>
+      <div class="label">Key</div>
       <pre>${d.key}</pre>
-      <div class="label">Alpabeto</div>
+      <div class="label">Alphabet</div>
       <pre>${d.alphabet}</pre>`;
   }
   if (d.n_hex) {
@@ -92,16 +92,16 @@ function puzzleHtml(c) {
       <pre>${d.n_hex}</pre>
       <div class="label">c = m^${d.e} mod n</div>
       <pre>${d.c_hex}</pre>
-      <div class="label">e</div>
+      <div class="label">Exponent</div>
       <pre>${d.e}</pre>`;
   }
   if (d.cipher_hex) {
     return `
       <div class="label">Ciphertext, hex</div>
       <pre>${d.cipher_hex}</pre>
-      <div class="label">Ang unang bytes ng menshe, naka-encrypt din</div>
+      <div class="label">The first bytes of the message, encrypted with the same key</div>
       <pre>${d.crib_cipher_hex}</pre>
-      <div class="label">Haba ng susi</div>
+      <div class="label">Key length</div>
       <pre>${d.key_length}</pre>`;
   }
   return "";
@@ -111,15 +111,15 @@ async function boot() {
   const drop = await fetch("/data/drop.json").then((r) => r.json());
   const c = drop.challenges.find((x) => x.id === id);
   if (!c) {
-    $("title").textContent = "WALANG BOTE";
+    $("title").textContent = "NO BOTTLE";
     return;
   }
   document.title = `${c.title} · BANDILA`;
-  $("tag").textContent = `No.${drop.challenges.indexOf(c) + 1} · ${c.tag} · init ${c.heat}`;
+  $("tag").textContent = `No.${drop.challenges.indexOf(c) + 1} · ${c.tag} · heat ${c.heat}`;
   $("title").textContent = c.title;
   $("blurb").textContent = c.blurb;
   $("how").textContent = c.how;
-  $("best").textContent = `Best on: ${c.bestOn}. ${c.points} puntos.`;
+  $("best").textContent = `Best on: ${c.bestOn}. ${c.points} points.`;
   $("puzzle").innerHTML = puzzleHtml(c);
 
   $("flagForm").addEventListener("submit", async (event) => {
@@ -140,18 +140,18 @@ async function boot() {
       const data = await res.json();
       if (data.ok) {
         verdict.className = "verdict ok";
-        verdict.textContent = `Pasok. +${data.points} puntos.`;
+        verdict.textContent = `Correct. +${data.points} points.`;
         $("flag").value = "";
       } else if (data.error) {
         verdict.className = "verdict bad";
         verdict.textContent = data.error;
       } else {
         verdict.className = "verdict bad";
-        verdict.textContent = "Hindi. Subukan ulit.";
+        verdict.textContent = "Not that one. Try again.";
       }
     } catch {
       verdict.className = "verdict bad";
-      verdict.textContent = "Hindi makausap ang server.";
+      verdict.textContent = "Could not reach the server.";
     }
   });
 }

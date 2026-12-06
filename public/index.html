@@ -20,11 +20,11 @@
       BANDILA
     </a>
     <nav>
-      <a href="#bote">Mga bote</a>
-      <a href="#init">Init</a>
+      <a href="#bote">Bottles</a>
+      <a href="#init">Heat</a>
       <a href="#live">Live</a>
-      <a href="#kwento">Kwento</a>
-      <a href="#submit">I-submit</a>
+      <a href="#kwento">Story</a>
+      <a href="#submit">Submit</a>
     </nav>
   </div>
 </header>
@@ -32,15 +32,15 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="sticker" id="batchTag">Lote 001 · Linggo 1</span>
+      <span class="sticker" id="batchTag">Batch 001 · Week 1</span>
       <h1>BANDI<span class="hot">LA</span></h1>
       <p class="lede">
-        Isang batch ng <strong>3 challenges</strong> kada linggo, gawa mula sa mga teknikang
-        nasolved sa mga tunay na CTF sa Pilipinas. Walang bayad, walang account, isang bandila
-        kada challenge. Kapag maisara ang linggo, nakikita ang write-up.
+        <strong>Three challenges</strong> every week, each one built from a technique that was
+        solved in a real CTF in the Philippines. No cost, no account, one flag per challenge.
+        When the week closes, the write-up goes up.
       </p>
       <p class="lede">
-        <strong>Isang bandila, isang linggo.</strong> One flag, one week.
+        <strong>One flag, one week.</strong>
       </p>
     </div>
     <div class="hero-art">
@@ -67,16 +67,16 @@
 <section class="dial-section" id="init">
   <div class="wrap">
     <div class="dial">
-      <h2>Gaano ang init?</h2>
+      <h2>How hot is it?</h2>
       <p>
-        Igalaw ang panulat. Nagpapalit ang kulay ng pahina, nagiging matigas ang titik, at
-        nagbabago ang listahan ng mga bote: ang mga hamak lang ang makikita.
+        Drag the dial. The page changes colour with it, the type leans harder, and the
+        catalogue shows only the challenges up to the heat you can handle.
       </p>
       <p>
-        Drag the dial. The page changes colour with it and the catalogue shows the
-        challenges up to the heat you can handle.
+        The heat of a challenge is how hard it is, not how exciting it looks. Start low
+        and move up as you clear them.
       </p>
-      <span class="dial-read" id="dialRead">Init 2 · mainit pa</span>
+      <span class="dial-read" id="dialRead">Heat 2 · warm up</span>
       <div class="heat-scale" id="heatScale" aria-hidden="true"></div>
       <input id="dial" type="range" min="1" max="10" value="2" step="1"
              aria-label="Heat level, one to ten" />
@@ -94,9 +94,9 @@
 <section class="band" id="bote">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Ang mga bote</span>
-      <h2 id="batchName">Lote 001</h2>
-      <span class="count" id="boteCount">3 na bote</span>
+      <span class="eyebrow">The bottles</span>
+      <h2 id="batchName">Batch 001</h2>
+      <span class="count" id="boteCount">3 bottles</span>
       <span class="count" id="closes"></span>
     </div>
     <div class="grid" id="boteGrid"></div>
@@ -107,20 +107,21 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Live</span>
-      <h2>Sinolve na agad</h2>
+      <h2>Solved just now</h2>
+      <span class="count" id="liveStat"></span>
     </div>
     <div class="grid" id="feed">
-      <div class="empty">Wala pang naka-solve. Akin ang una.</div>
+      <div class="empty">Nobody has solved one yet. Go and be first.</div>
     </div>
     <div class="section-head" style="padding-top:34px">
       <span class="eyebrow">Leaderboard</span>
     </div>
     <table class="board">
       <thead>
-        <tr><th>#</th><th>Handle</th><th>Nasolve</th><th style="text-align:right">Puntos</th></tr>
+        <tr><th>#</th><th>Handle</th><th>Solved</th><th style="text-align:right">Points</th></tr>
       </thead>
       <tbody id="board">
-        <tr><td colspan="4" class="empty">Wala pang naka-solve.</td></tr>
+        <tr><td colspan="4" class="empty">Nobody has solved one yet.</td></tr>
       </tbody>
     </table>
   </div>
@@ -129,14 +130,9 @@
 <section class="story" id="kwento">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Ang kwento</span>
-      <h2>Bakit may BANDILA</h2>
+      <span class="eyebrow">The story</span>
+      <h2>Why BANDILA exists</h2>
     </div>
-    <p>
-      Nagsimula ito sa isang sulat na "Paano ba ako mag-aapply ng patch sa kapitbahay
-      na nag-aabiso sa amin na may leak?". Walang malinaw na sagot, kaya ginawa na lang
-      ng isang site na may kalkulator.
-    </p>
     <p>
       It started with one client asking how to apply a patch after their vendor said
       there had been a leak. There was no clear answer, so it turned into a site with
@@ -144,19 +140,18 @@
       better and the answers cost nothing.
     </p>
     <p class="pull">
-      Isang linggo, tatlong bote, isang write-up pagkatapos.
-    </p>
-    <p>
-      Ang bawat bote ay gawa mula sa isang teknikang nasolve sa isang tunay na CTF.
-      Walang ibang binabasa, walang kopya, walang orihinal na, unlike sa halos lahat ng
-      iba pang site ng pagsasanay, ang mga challenge dito ay bagong ginagawa kada
-      linggo at ang write-up ay ang mismong paglutas.
+      One week, three bottles, one write-up at the end.
     </p>
     <p>
       Every bottle comes from a technique that was solved in a real CTF. Nothing is
-      copied, nothing is rehosted. The challenges are generated fresh each week and
-      the write-up that comes after is the actual solve, with the terminal output
-      included.
+      copied, nothing is rehosted. The challenges are generated fresh each week, so
+      the same technique never comes with the same ciphertext twice, and the write-up
+      that comes after is the actual solve with the terminal output.
+    </p>
+    <p>
+      The flag is checked on the server against a hash, so the answer never sits in the
+      page. One flag per challenge per handle, a limit on how often you can guess, and
+      a board that updates the moment a flag lands.
     </p>
   </div>
 </section>
@@ -164,26 +159,26 @@
 <section class="submit" id="submit">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">I-submit</span>
-      <h2>Pasok ang bandila</h2>
+      <span class="eyebrow">Submit</span>
+      <h2>Hand in the flag</h2>
     </div>
     <form class="flag" id="flagForm">
-      <label for="challenge">Anong bote</label>
+      <label for="challenge">Which bottle</label>
       <select id="challenge" name="challenge"></select>
-      <label for="handle">Iyong handle</label>
-      <input id="handle" name="handle" placeholder="halambawa: zham" autocomplete="off" />
-      <label for="flag">Ang bandila</label>
+      <label for="handle">Your handle</label>
+      <input id="handle" name="handle" placeholder="for example zham" autocomplete="off" />
+      <label for="flag">The flag</label>
       <input id="flag" name="flag" placeholder="BANDILA{...}" autocomplete="off" spellcheck="false" />
-      <button class="go" type="submit">Pasok</button>
-      <div class="verdict" id="verdict">Hint: ang bandila ay nasa loob ng linggo, hindi sa bote.</div>
+      <button class="go" type="submit">Submit</button>
+      <div class="verdict" id="verdict">Hint: the flag looks like BANDILA{...}.</div>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>BANDILA · Linggo 001 · 2026</span>
-    <span>Ginawa ni zham · Isang bandila kada linggo</span>
+    <span>BANDILA · Week 001 · 2026</span>
+    <span>Made by zham · One flag a week</span>
   </div>
 </footer>
 

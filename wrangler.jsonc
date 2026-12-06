@@ -3,10 +3,11 @@
 	"name": "bandila",
 	"compatibility_date": "2026-11-29",
 	"pages_build_output_dir": "public",
-	"kv_namespaces": [
+	"d1_databases": [
 		{
 			"binding": "SCORES",
-			"id": "bdfdef9739dc476ab9f9d73403583a10"
+			"database_name": "bandila",
+			"database_id": "7cd34e64-d263-4ae8-bbb9-fb65d2619503"
 		}
 	]
 }

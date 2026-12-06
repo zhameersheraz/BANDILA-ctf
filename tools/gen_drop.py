@@ -47,7 +47,8 @@ def flag_for(title: str, rng_: random.Random) -> str:
     for _ in range(3):
         body.append("".join(rng_.choice(string.ascii_lowercase + string.digits)
                             for _ in range(rng_.randint(4, 6))))
-    return f"BANDILA{{{title.lower().replace(' ', '_')}_{'_'.join(body)}}}"
+    slug = title.lower().replace(" ", "_").replace("'", "")
+    return f"BANDILA{{{slug}_{'_'.join(body)}}}"
 
 
 def sha(s: str) -> str:
@@ -57,7 +58,7 @@ def sha(s: str) -> str:
 # ---------------------------------------------------------------- challenge 1
 def beaufort():
     """Beaufort: P = (K - C) mod 26. The key is a word, the cipher is base32."""
-    title = "Hugis ng Lihim"
+    title = "The Weight of a Secret"
     key = rng.choice(["BISLIT", "PUNTO", "LANGIT", "KURYENTE", "SILIP"])
     flag = flag_for(title, rng)
     body = flag[len("BANDILA{"):-1]
@@ -67,9 +68,9 @@ def beaufort():
     return {
         "id": slug(title),
         "title": title,
-        "tag": "Lihim",
+        "tag": "Cipher",
         "heat": 2,
-        "heatLabel": "mainit pa",
+        "heatLabel": "warm up",
         "points": 100,
         "quote": "a firm handshake",
         "bestOn": "cryptographers who like a clean alphabet",
@@ -89,7 +90,7 @@ def beaufort():
 # ---------------------------------------------------------------- challenge 2
 def toy_rsa():
     """e = 3 RSA with a short message. Recover it with an integer cube root."""
-    title = "Selyo ng Tagapagamos"
+    title = "The Notary's Seal"
     flag = flag_for(title, rng)
     m = int.from_bytes(flag.encode(), "big")
     while True:
@@ -104,9 +105,9 @@ def toy_rsa():
     return {
         "id": slug(title),
         "title": title,
-        "tag": "Selyo",
+        "tag": "Seal",
         "heat": 4,
-        "heatLabel": "nasisiwal na",
+        "heatLabel": "spicy",
         "points": 150,
         "quote": "a stamp that forgives",
         "bestOn": "anyone who remembers that a cube root is a cube root",
@@ -126,7 +127,7 @@ def toy_rsa():
 # ---------------------------------------------------------------- challenge 3
 def xor_crib():
     """Repeating key XOR with a known plaintext crib to recover the key."""
-    title = "Susi ng Kahapon"
+    title = "Yesterday's Chilli"
     flag = flag_for(title, rng)
     key = "".join(rng.choice(string.ascii_uppercase) for _ in range(5))
     crib = "BANDILA{"
@@ -135,7 +136,7 @@ def xor_crib():
     return {
         "id": slug(title),
         "title": title,
-        "tag": "Susi",
+        "tag": "Chilli",
         "heat": 6,
         "heatLabel": "spicy",
         "points": 200,
@@ -165,7 +166,7 @@ for c in challenges:
 
 manifest = {
     "league": "BANDILA",
-    "batch": "Lote 001",
+    "batch": "Batch 001",
     "batch_id": 1,
     "drop_at": "2026-12-11T20:00:00+08:00",
     "closes_at": "2026-12-18T20:00:00+08:00",

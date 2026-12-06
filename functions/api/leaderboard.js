@@ -1,6 +1,6 @@
-import { allSolves, json, leaderboardRows } from "../../src/shared.js";
+import { boardState, json } from "../../src/shared.js";
 
 export const onRequestGet = async ({ env }) => {
-  const solves = await allSolves(env);
-  return json({ rows: await leaderboardRows(solves), solves: solves.length });
+  const state = await boardState(env);
+  return json({ rows: state.rows, solves: state.total });
 };

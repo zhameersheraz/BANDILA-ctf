@@ -1,6 +1,6 @@
-import { allSolves, json } from "../../src/shared.js";
+import { boardState, json } from "../../src/shared.js";
 
 export const onRequestGet = async ({ env }) => {
-  const solves = await allSolves(env);
-  return json({ items: solves.slice(-12).reverse() });
+  const state = await boardState(env);
+  return json({ items: state.recent, active: state.active, total: state.total });
 };

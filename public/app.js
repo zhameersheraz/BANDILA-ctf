@@ -1,20 +1,24 @@
 /* BANDILA front end.
-   The dial is the one control. It sets the heat colour of the page, how
-   hard the display type leans, and which challenges the catalogue shows,
-   then the live panel and the flag form read from the same drop file.
+   The dial is the one control. It sets the heat colour of the page, how hard
+   the display type leans, and which challenges the catalogue shows.
+
+   The live panel reads one endpoint that returns the board, the per challenge
+   counts and the latest solves, and it polls it every few seconds. The board
+   is in D1, which reads its own writes straight away, so what the page shows
+   is what just landed.
 */
 
 const HEAT_WORDS = [
-  "malamig pa",
-  "mainit pa",
-  "mainit na",
-  "nasisiwal",
+  "cold",
+  "warm up",
+  "warm",
   "spicy",
-  "malakas",
-  "matang",
-  "matang na",
-  "sabog na",
-  "kamat",
+  "hot",
+  "hotter",
+  "proper hot",
+  "very hot",
+  "scorching",
+  "incendiary",
 ];
 
 // The ramp runs cold to hot in five steps, the dial picks one of them.
@@ -23,6 +27,8 @@ const RAMP = ["--hot-1", "--hot-2", "--hot-3", "--hot-4", "--hot-5"];
 const state = {
   drop: null,
   dial: 2,
+  seen: new Set(),
+  counts: {},
 };
 
 const $ = (id) => document.getElementById(id);
@@ -39,15 +45,13 @@ function paint(heat) {
   root.style.setProperty("--heat-colour", `var(${colour})`);
 
   const word = HEAT_WORDS[Math.min(heat, HEAT_WORDS.length) - 1];
-  $("dialRead").textContent = `Init ${heat} · ${word}`;
+  $("dialRead").textContent = `Heat ${heat} · ${word}`;
 
   const scale = $("heatScale");
   scale.innerHTML = "";
   for (let i = 1; i <= 10; i++) {
     const cell = document.createElement("span");
-    if (i <= heat) {
-      cell.style.background = `var(${stepFor(i)})`;
-    }
+    if (i <= heat) cell.style.background = `var(${stepFor(i)})`;
     scale.appendChild(cell);
   }
 
@@ -63,7 +67,10 @@ function paint(heat) {
 }
 
 function heatChip(c) {
-  return `<span class="heat-chip" style="background: var(${stepFor(c.heat)})">Init ${c.heat} / 10</span>`;
+  const n = state.counts[c.id] || 0;
+  const solved = n === 1 ? "1 solved" : `${n} solved`;
+  return `<span class="heat-chip" style="background: var(${stepFor(c.heat)})">Heat ${c.heat} / 10</span>
+          <span class="solved-tag">${solved}</span>`;
 }
 
 function renderBotes() {
@@ -86,11 +93,11 @@ function renderBotes() {
       <h3>${c.title}</h3>
       <p class="quote">“${c.quote}”</p>
       <dl>
-        <dt>Init</dt><dd>${c.heat} / 10 · ${c.heatLabel}</dd>
+        <dt>Heat</dt><dd>${c.heat} / 10 · ${c.heatLabel}</dd>
         <dt>Best on</dt><dd>${c.bestOn}</dd>
-        <dt>Paano</dt><dd>${c.blurb}</dd>
+        <dt>How</dt><dd>${c.blurb}</dd>
       </dl>
-      <div class="points"><b>${c.points}</b><span>puntos</span></div>
+      <div class="points"><b>${c.points}</b><span>points</span></div>
     `;
     grid.appendChild(a);
   }
@@ -98,14 +105,14 @@ function renderBotes() {
   if (shown === 0) {
     const note = document.createElement("div");
     note.className = "card locked";
-    note.innerHTML = `<h3>Wala pang bote</h3><p class="quote">Ang init na ito ay mas mababa kaysa sa pinakababa. Igalaw ang panulat.</p>`;
+    note.innerHTML = `<h3>No bottle yet</h3><p class="quote">This heat is below the coldest challenge. Move the dial.</p>`;
     grid.appendChild(note);
   }
 
   $("boteCount").textContent =
     shown === state.drop.challenges.length
-      ? `${shown} na bote`
-      : `${shown} na bote mula sa ${state.drop.challenges.length}, init ${state.dial}`;
+      ? `${shown} bottles`
+      : `${shown} of ${state.drop.challenges.length} bottles at heat ${state.dial}`;
 }
 
 /** The time left before the batch closes. */
@@ -114,7 +121,7 @@ function renderCountdown() {
   const left = new Date(state.drop.closes_at).getTime() - Date.now();
   const el = $("closes");
   if (left <= 0) {
-    el.textContent = "Sarado na ang lote";
+    el.textContent = "This batch is closed";
     return;
   }
   const days = Math.floor(left / 86400000);
@@ -122,21 +129,32 @@ function renderCountdown() {
   const mins = Math.floor((left % 3600000) / 60000);
   el.textContent =
     days > 0
-      ? `Nagsasara sa ${days} araw ${hours} oras`
-      : `Nagsasara sa ${hours} oras ${mins} minuto`;
+      ? `closes in ${days} days ${hours} hours`
+      : `closes in ${hours} hours ${mins} minutes`;
 }
 
 function renderFeed(items) {
   const feed = $("feed");
   if (!items || items.length === 0) {
-    feed.innerHTML = '<div class="empty">Wala pang naka-solve. Akin ang una.</div>';
+    feed.innerHTML = '<div class="empty">Nobody has solved one yet. Go and be first.</div>';
     return;
   }
   feed.innerHTML = "";
   for (const s of items) {
     const cell = document.createElement("div");
-    cell.className = "cell";
-    cell.innerHTML = `<b>${s.handle}</b> sinolve ang <b>${s.challengeId}</b> · +${s.points}`;
+    const id = `${s.handle}-${s.challengeId}-${s.at}`;
+    if (!state.seen.has(id)) {
+      cell.className = "cell fresh";
+      state.seen.add(id);
+    } else {
+      cell.className = "cell";
+    }
+    const when = new Date(s.at).toLocaleTimeString("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    cell.innerHTML = `<b>${s.handle}</b> solved <b>${s.challengeId}</b> · +${s.points} <span class="when">${when}</span>`;
     feed.appendChild(cell);
   }
 }
@@ -144,25 +162,27 @@ function renderFeed(items) {
 function renderBoard(rows) {
   const body = $("board");
   if (!rows || rows.length === 0) {
-    body.innerHTML = '<tr><td colspan="4" class="empty">Wala pang naka-solve.</td></tr>';
+    body.innerHTML = '<tr><td colspan="4" class="empty">Nobody has solved one yet.</td></tr>';
     return;
   }
   body.innerHTML = "";
   rows.forEach((r, i) => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="num">${i + 1}</td><td>${r.handle}</td><td>${r.solved.length}</td><td class="num">${r.points}</td>`;
+    tr.innerHTML = `<td class="num">${i + 1}</td><td>${r.handle}</td><td>${r.solved}</td><td class="num">${r.points}</td>`;
     body.appendChild(tr);
   });
 }
 
 async function poll() {
   try {
-    const [feed, board] = await Promise.all([
-      fetch("/api/feed").then((r) => r.json()),
-      fetch("/api/leaderboard").then((r) => r.json()),
-    ]);
-    renderFeed(feed.items);
-    renderBoard(board.rows);
+    const data = await fetch("/api/board").then((r) => r.json());
+    state.counts = data.counts || {};
+    renderBotes();
+    renderFeed(data.recent);
+    renderBoard(data.rows);
+    $("liveStat").textContent = data.active
+      ? `${data.active} solving in the last hour · ${data.total} solves so far`
+      : `${data.total} solves so far`;
   } catch {
     // the live panel is a nicety, it can fail quietly
   }
@@ -171,22 +191,22 @@ async function poll() {
 function buildTicker() {
   const track = $("ticker");
   const items = [
-    "Isang bandila, isang linggo",
     "One flag, one week",
-    "Walang bayad",
-    "Lote 001",
-    "450 puntos",
-    "Isang bandila, isang linggo",
     "Three bottles, one week",
-    "Sulat mula sa tunay na CTF",
-    "Isang bandila, isang linggo",
+    "No cost, no account",
+    "Batch 001",
+    "450 points",
     "One flag, one week",
-    "Walang bayad",
-    "Lote 001",
-    "450 puntos",
-    "Isang bandila, isang linggo",
     "Three bottles, one week",
-    "Sulat mula sa tunay na CTF",
+    "From a real CTF solve",
+    "One flag, one week",
+    "Three bottles, one week",
+    "No cost, no account",
+    "Batch 001",
+    "450 points",
+    "One flag, one week",
+    "Three bottles, one week",
+    "From a real CTF solve",
   ];
   track.innerHTML = items
     .map((t) => `<span>${t}</span><span class="star">★</span>`)
@@ -200,7 +220,7 @@ function buildForm() {
   for (const c of state.drop.challenges) {
     const opt = document.createElement("option");
     opt.value = c.id;
-    opt.textContent = `${c.title} · init ${c.heat}`;
+    opt.textContent = `${c.title} · heat ${c.heat}`;
     select.appendChild(opt);
   }
 }
@@ -214,7 +234,7 @@ async function submitFlag(event) {
     flag: $("flag").value,
   };
   verdict.className = "verdict";
-  verdict.textContent = "Sinusuri...";
+  verdict.textContent = "Checking...";
   try {
     const res = await fetch("/api/solve", {
       method: "POST",
@@ -224,7 +244,7 @@ async function submitFlag(event) {
     const data = await res.json();
     if (data.ok) {
       verdict.className = "verdict ok";
-      verdict.textContent = `Pasok. +${data.points} puntos. Total ng batch: ${data.total}.`;
+      verdict.textContent = `Correct. +${data.points} points. Batch total: ${data.total}.`;
       $("flag").value = "";
       poll();
     } else if (data.error) {
@@ -232,11 +252,11 @@ async function submitFlag(event) {
       verdict.textContent = data.error;
     } else {
       verdict.className = "verdict bad";
-      verdict.textContent = "Hindi. Subukan ulit.";
+      verdict.textContent = "Not that one. Try again.";
     }
   } catch {
     verdict.className = "verdict bad";
-    verdict.textContent = "Hindi makausap ang server.";
+    verdict.textContent = "Could not reach the server.";
   }
 }
 
@@ -245,7 +265,7 @@ async function boot() {
   const res = await fetch("/data/drop.json");
   state.drop = await res.json();
 
-  $("batchTag").textContent = `${state.drop.batch} · Linggo ${state.drop.batch_id}`;
+  $("batchTag").textContent = `${state.drop.batch} · Week ${state.drop.batch_id}`;
   $("batchName").textContent = state.drop.batch;
 
   const dial = $("dial");
@@ -260,7 +280,7 @@ async function boot() {
   paint(state.dial);
   renderCountdown();
   poll();
-  setInterval(poll, 5000);
+  setInterval(poll, 4000);
   setInterval(renderCountdown, 30000);
 }
 

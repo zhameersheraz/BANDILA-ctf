@@ -1,35 +1,35 @@
 {
   "league": "BANDILA",
-  "batch": "Lote 001",
+  "batch": "Batch 001",
   "batch_id": 1,
   "drop_at": "2026-12-11T20:00:00+08:00",
   "closes_at": "2026-12-18T20:00:00+08:00",
   "total_points": 450,
   "challenges": [
     {
-      "id": "hugis-ng-lihim",
-      "title": "Hugis ng Lihim",
-      "tag": "Lihim",
+      "id": "the-weight-of-a-secret",
+      "title": "The Weight of a Secret",
+      "tag": "Cipher",
       "heat": 2,
-      "heatLabel": "mainit pa",
+      "heatLabel": "warm up",
       "points": 100,
       "quote": "a firm handshake",
       "bestOn": "cryptographers who like a clean alphabet",
       "blurb": "The message is locked with Beaufort. The key is a Filipino word, spelled the way a Filipino would spell it, and the whole thing is base32.",
       "how": "Beaufort: P = (K - C) mod 26, letters only. The braces are around it.",
       "data": {
-        "cipher_b32": "INKUERSRJRBEEUCYIJEFUQSLIFDE2VKLIVHEGVC2JRCFITSXJNFQ",
+        "cipher_b32": "KFEEIUCNIZDUER2QJRAUGUCJJRLUITCSIZLEURK2J5LEUSKIIVKVSUCYKZHVMT2F",
         "key": "PUNTO",
         "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
       },
-      "flag_sha256": "54faa6d136f36374abbbd07abd5c20f2fab0d3dd4a01c4a495105eddf3482082"
+      "flag_sha256": "f45f5ebc9bc44912ab81c58903a3b70ea85ace456b7e2869e34e7dfacfecac0b"
     },
     {
-      "id": "selyo-ng-tagapagamos",
-      "title": "Selyo ng Tagapagamos",
-      "tag": "Selyo",
+      "id": "the-notary-s-seal",
+      "title": "The Notary's Seal",
+      "tag": "Seal",
       "heat": 4,
-      "heatLabel": "nasisiwal na",
+      "heatLabel": "spicy",
       "points": 150,
       "quote": "a stamp that forgives",
       "bestOn": "anyone who remembers that a cube root is a cube root",
@@ -37,15 +37,15 @@
       "how": "The message cubed, reduced mod n. The message is small enough that m^3 never reached n, so an integer cube root of c is the answer.",
       "data": {
         "n_hex": "0x94f288267f8d6b1a838d202d76ae09efbec77308c06aa38fbd40731ff19cb20f9817737a7fcddb241a33cc1e756e41d0f12aecc5496cea4a707b45927f4b35d347c8ba164494d82ad8b269ce1cf0029521f574429e89042bb03b7116833950270b08d04e7ce93046cde5cf3f45778652210e296a4c839d6eefd92b51c0246e642ae0d6f656ef45925a47600935c90aa509ab075ca3b6ba45540ce840816595f17230c69a1b31ba1bdaa9bb9533b421ff10ef8f59a87404a41e1a1d23ebbc1bf0a78dc6afe15dc0648da0f9e170d5f812dc9bb6630db8b9910b27b88386c51475c7819fa3e76e5c680d17e9206b2b069db330f685e26353d7f586cab19521debd",
-        "c_hex": "0x4701a8e1bbfd016766245afa0d22049381796f1614723375d96aae09b19bf96a464751b894ae343a40a3b9b0faa5b83f70909d98b9917b89ae900bb89930d1bea3a93cd0d394467b7939af1373ad7b8f89f64107a185515b61d31fa95b181b816663e011270a7e72c9f723d8b75cadc9c8d9cae42aea7281f1d04e965ead56e734cd8e1a38fe3bcacc9d07ec1821665",
+        "c_hex": "0x4701a8e1bbfd01676964fccffea9d5d08d30d0a415dbe428fe88bd177fcfbebb36aff2ce9d5879cc32778fb3739937ffbbc53003419d77680cc0fcdcdf5fceec005948c00a323b0d40bd1a89746575d26d17e5cf39d75b35205cdd333cc3004fc116ff3bfbc16082e909936f383332c65ead56e734cd8e1a38fe3bcacc9d07ec1821665",
         "e": 3
       },
-      "flag_sha256": "58f7e3862cd8b3865fc07fa4d62a1f13e04da2a14553b94fb1efb4576c5647b4"
+      "flag_sha256": "65b7eab879766975cf740691e09a3ab10f8a1e549739b51e3d8a85e0dc34628b"
     },
     {
-      "id": "susi-ng-kahapon",
-      "title": "Susi ng Kahapon",
-      "tag": "Susi",
+      "id": "yesterday-s-chilli",
+      "title": "Yesterday's Chilli",
+      "tag": "Chilli",
       "heat": 6,
       "heatLabel": "spicy",
       "points": 200,
@@ -54,11 +54,11 @@
       "blurb": "A single byte key, repeated, over the whole flag. You are also given the first five bytes of the message, encrypted with the same key.",
       "how": "XOR the known prefix against its own ciphertext, that is the key, then XOR the whole thing again.",
       "data": {
-        "cipher_hex": "100416061c1e04233120212c072c320d2e392a34222a361d21373f2b1d3c2b2d6c1d663e30613f",
+        "cipher_hex": "100416061c1e04233b3021313d3031333c2b1d363a2c342e3c0d313d38260d2c212a610d7634376c2f",
         "crib_cipher_hex": "100416061c1e0423",
         "key_length": 5
       },
-      "flag_sha256": "e3c0b0ff6198b732b1defeb6cbecd19a5b3e32668e806c338c055cfc9d15c5e6"
+      "flag_sha256": "c4746fe5d16b7cc81b63625c8671d7a981f37fd698672e1f75d6a88e203d11d3"
     }
   ]
 }
