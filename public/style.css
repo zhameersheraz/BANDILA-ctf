@@ -1,27 +1,21 @@
-/* PASOK, weekly CTF league.
-   The page is a flat risograph print: yellow, pink, teal, black outlines,
-   one heavy display face for the shouting and one mono for the labels.
-   Everything on the page is driven by the dial, so --hot is the single
-   knob that rewires the palette, the type and the catalogue.
+/* BANDILA, a weekly CTF league.
+   A flat print look: one paper colour, one ink, and a heat ramp that runs
+   from a cold blue to a hot red. The dial sets the heat, so the whole page
+   changes colour with it. Nothing here is a gradient, nothing glows, and
+   every colour on the page comes from the same ramp.
 */
 
 :root {
-  --hot: 2;
-  --yellow: #ffd400;
-  --pink: #ff85c0;
-  --teal: #2fb8b0;
-  --ink: #121212;
-  --cream: #fff7e6;
+  --heat: 1;
+  --paper: #f4f0e4;
+  --ink: #17131f;
+  --hot-1: #2f56d8;
+  --hot-2: #5b3fd0;
+  --hot-3: #8f31b8;
+  --hot-4: #b32a86;
+  --hot-5: #c93a24;
+  --heat-colour: var(--hot-1);
 
-  --heat-1: #ffe98a;
-  --heat-2: #ffd400;
-  --heat-3: #ffa02b;
-  --heat-4: #ff7a3d;
-  --heat-5: #ff4d4d;
-
-  --accent: var(--teal);
-  --ground: var(--yellow);
-  --pad: 24px;
   --edge: 3px solid var(--ink);
   --display: "Anton", "Archivo Black", Impact, "Haettenschweiler", sans-serif;
   --mono: "JetBrains Mono", "Space Mono", ui-monospace, "Cascadia Code", monospace;
@@ -37,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 16px;
@@ -52,7 +46,7 @@ a {
 .wrap {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 var(--pad);
+  padding: 0 24px;
 }
 
 /* ------------------------------------------------------------------ header */
@@ -62,7 +56,7 @@ header {
   top: 0;
   z-index: 40;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   border-bottom: 3px solid var(--ink);
 }
 
@@ -82,12 +76,12 @@ header .wrap {
   font-family: var(--display);
   font-size: 24px;
   letter-spacing: 0.02em;
-  color: var(--yellow);
+  color: var(--heat-colour);
 }
 
 .brand svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
 }
 
 nav {
@@ -101,28 +95,28 @@ nav a {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #d9d3c4;
+  color: #cfc7bd;
   padding: 8px 10px;
   border-radius: 4px;
 }
 
 nav a:hover {
   color: var(--ink);
-  background: var(--yellow);
+  background: var(--heat-colour);
 }
 
 /* -------------------------------------------------------------------- hero */
 
 .hero {
-  background: var(--ground);
+  background: var(--heat-colour);
+  color: var(--paper);
   border-bottom: 3px solid var(--ink);
   overflow: hidden;
-  position: relative;
 }
 
 .hero .wrap {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 32px;
   align-items: center;
   padding-top: 56px;
@@ -131,7 +125,8 @@ nav a:hover {
 
 .sticker {
   display: inline-block;
-  background: var(--cream);
+  background: var(--paper);
+  color: var(--ink);
   border: var(--edge);
   padding: 7px 12px;
   font-size: 11px;
@@ -144,20 +139,18 @@ nav a:hover {
 h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(52px, 9vw, 116px);
-  line-height: 0.9;
-  letter-spacing: -0.015em;
+  font-size: clamp(50px, 9vw, 112px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
   margin: 18px 0 0;
   text-transform: uppercase;
-  transform: skewX(calc(var(--hot) * -0.35deg)) scaleY(calc(1 + var(--hot) * 0.004));
+  transform: skewX(calc(var(--heat) * -0.35deg));
   transform-origin: left bottom;
   transition: transform 0.25s ease;
 }
 
 h1 .hot {
-  color: var(--pink);
-  -webkit-text-stroke: 2px var(--ink);
-  paint-order: stroke fill;
+  color: var(--ink);
 }
 
 .lede {
@@ -168,7 +161,7 @@ h1 .hot {
 
 .lede strong {
   background: var(--ink);
-  color: var(--yellow);
+  color: var(--paper);
   padding: 1px 6px;
 }
 
@@ -185,7 +178,7 @@ h1 .hot {
 /* -------------------------------------------------------------------- dial */
 
 .dial-section {
-  background: var(--pink);
+  background: var(--paper);
   border-bottom: 3px solid var(--ink);
 }
 
@@ -201,23 +194,23 @@ h1 .hot {
 .dial h2 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(32px, 5vw, 64px);
+  font-size: clamp(30px, 5vw, 58px);
   line-height: 0.92;
   margin: 0;
   text-transform: uppercase;
 }
 
 .dial p {
-  max-width: 42ch;
+  max-width: 44ch;
   margin: 14px 0 0;
   font-size: 14px;
 }
 
 .dial-read {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: 16px;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   padding: 8px 14px;
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -227,25 +220,22 @@ h1 .hot {
   display: flex;
   gap: 3px;
   margin-top: 16px;
+  max-width: 420px;
 }
 
 .heat-scale span {
-  height: 10px;
+  height: 12px;
   flex: 1;
   border: 2px solid var(--ink);
-  background: var(--cream);
-}
-
-.heat-scale span.on {
-  background: var(--heat-3);
+  background: var(--paper);
 }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 210px;
+  width: 220px;
   height: 14px;
-  background: var(--cream);
+  background: var(--paper);
   border: var(--edge);
   margin-top: 18px;
   cursor: grab;
@@ -255,7 +245,7 @@ input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 26px;
   height: 44px;
-  background: var(--yellow);
+  background: var(--heat-colour);
   border: var(--edge);
   border-radius: 6px 6px 14px 14px;
   cursor: grab;
@@ -264,7 +254,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-thumb {
   width: 26px;
   height: 44px;
-  background: var(--yellow);
+  background: var(--heat-colour);
   border: var(--edge);
   border-radius: 6px 6px 14px 14px;
 }
@@ -273,6 +263,11 @@ input[type="range"]::-moz-range-thumb {
 
 section {
   border-bottom: 3px solid var(--ink);
+}
+
+.band {
+  background: var(--heat-colour);
+  color: var(--paper);
 }
 
 .section-head {
@@ -288,17 +283,25 @@ section {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   padding: 6px 10px;
 }
 
 .section-head h2 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(30px, 4.5vw, 56px);
+  font-size: clamp(28px, 4.5vw, 52px);
   line-height: 0.94;
   margin: 0;
   text-transform: uppercase;
+}
+
+.section-head .count {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.85;
 }
 
 .grid {
@@ -309,7 +312,8 @@ section {
 }
 
 .card {
-  background: var(--cream);
+  background: var(--paper);
+  color: var(--ink);
   border: var(--edge);
   box-shadow: 6px 6px 0 var(--ink);
   padding: 20px;
@@ -336,7 +340,17 @@ a.card:hover {
 }
 
 .card-top .no {
-  color: #6b6355;
+  color: #6a6257;
+}
+
+.heat-chip {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  padding: 4px 9px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
 }
 
 .card h3 {
@@ -354,16 +368,6 @@ a.card:hover {
   margin: 0;
 }
 
-.heat-chip {
-  display: inline-block;
-  border: 2px solid var(--ink);
-  padding: 4px 9px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--heat-2);
-}
-
 .card dl {
   margin: 0;
   display: grid;
@@ -373,7 +377,7 @@ a.card:hover {
 }
 
 .card dt {
-  color: #6b6355;
+  color: #6a6257;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -402,11 +406,11 @@ a.card:hover {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6b6355;
+  color: #6a6257;
 }
 
 .card.locked {
-  opacity: 0.4;
+  opacity: 0.35;
   pointer-events: none;
 }
 
@@ -414,21 +418,21 @@ a.card:hover {
 
 .live {
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
 }
 
 .live .section-head h2 {
-  color: var(--yellow);
+  color: var(--heat-colour);
 }
 
 .live .grid {
   gap: 0;
-  border: 2px solid var(--cream);
+  border: 2px solid var(--paper);
 }
 
 .live .cell {
   padding: 14px 16px;
-  border-right: 2px solid var(--cream);
+  border-right: 2px solid var(--paper);
   font-size: 13px;
 }
 
@@ -437,12 +441,12 @@ a.card:hover {
 }
 
 .live .cell b {
-  color: var(--yellow);
+  color: var(--heat-colour);
 }
 
 .empty {
   padding: 18px 16px;
-  color: #a49c8c;
+  color: #9a9288;
   font-size: 13px;
 }
 
@@ -456,14 +460,14 @@ table.board th,
 table.board td {
   text-align: left;
   padding: 9px 14px;
-  border-bottom: 1px solid #34302a;
+  border-bottom: 1px solid #322c3a;
 }
 
 table.board th {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #a49c8c;
+  color: #9a9288;
 }
 
 table.board td.num {
@@ -474,7 +478,8 @@ table.board td.num {
 /* ------------------------------------------------------------------ story */
 
 .story {
-  background: var(--teal);
+  background: var(--hot-2);
+  color: var(--paper);
 }
 
 .story p {
@@ -488,17 +493,18 @@ table.board td.num {
   line-height: 1;
   text-transform: uppercase;
   margin: 26px 0;
+  color: var(--paper);
 }
 
 /* ------------------------------------------------------------------- form */
 
 .submit {
-  background: var(--yellow);
+  background: var(--paper);
 }
 
 form.flag {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   max-width: 560px;
   padding-bottom: 48px;
 }
@@ -509,17 +515,19 @@ form.flag label {
   text-transform: uppercase;
 }
 
-form.flag input {
+form.flag input,
+form.flag select {
   font-family: var(--mono);
   font-size: 15px;
   padding: 12px 14px;
   border: var(--edge);
-  background: var(--cream);
+  background: #ffffff;
   width: 100%;
 }
 
-form.flag input:focus {
-  outline: 3px solid var(--pink);
+form.flag input:focus,
+form.flag select:focus {
+  outline: 3px solid var(--heat-colour);
   outline-offset: 2px;
 }
 
@@ -529,50 +537,45 @@ button.go {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 12px 22px;
-  background: var(--ink);
-  color: var(--yellow);
+  background: var(--heat-colour);
+  color: var(--paper);
   border: var(--edge);
-  box-shadow: 5px 5px 0 var(--pink);
+  box-shadow: 5px 5px 0 var(--ink);
   cursor: pointer;
 }
 
 button.go:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 7px 7px 0 var(--pink);
+  box-shadow: 7px 7px 0 var(--ink);
 }
 
 button.go:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--pink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .verdict {
   font-size: 13px;
   padding: 10px 12px;
   border: var(--edge);
-  background: var(--cream);
+  background: #ffffff;
 }
 
 .verdict.ok {
-  background: var(--teal);
+  background: var(--hot-1);
+  color: var(--paper);
 }
 
 .verdict.bad {
-  background: var(--pink);
+  background: var(--hot-5);
+  color: var(--paper);
 }
 
 /* --------------------------------------------------------------- challenge */
 
-.challenge-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding: 40px 0 60px;
-}
-
 .puzzle {
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   border: var(--edge);
   padding: 20px;
   overflow-x: auto;
@@ -582,7 +585,7 @@ button.go:active {
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--heat-colour);
   margin-bottom: 8px;
 }
 
@@ -608,7 +611,7 @@ button.go:active {
 
 footer {
   background: var(--ink);
-  color: var(--cream);
+  color: #9a9288;
   padding: 28px 0;
 }
 
@@ -620,14 +623,13 @@ footer .wrap {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a49c8c;
 }
 
 /* --------------------------------------------------------------- ticker */
 
 .ticker {
   background: var(--ink);
-  color: var(--cream);
+  color: var(--paper);
   border-bottom: 3px solid var(--ink);
   overflow: hidden;
   padding: 9px 0;
@@ -644,7 +646,7 @@ footer .wrap {
 }
 
 .ticker .star {
-  color: var(--yellow);
+  color: var(--heat-colour);
 }
 
 @keyframes slide {

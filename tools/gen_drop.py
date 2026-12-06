@@ -1,5 +1,5 @@
 """
-Generate one weekly drop of PASOK challenges.
+Generate one weekly drop of BANDILA challenges.
 
 Every challenge is a fresh instance built from a technique zham has written up
 before, so nothing from another CTF is redistributed. The plaintext flag is
@@ -47,7 +47,7 @@ def flag_for(title: str, rng_: random.Random) -> str:
     for _ in range(3):
         body.append("".join(rng_.choice(string.ascii_lowercase + string.digits)
                             for _ in range(rng_.randint(4, 6))))
-    return f"PASOK{{{title.lower().replace(' ', '_')}_{'_'.join(body)}}}"
+    return f"BANDILA{{{title.lower().replace(' ', '_')}_{'_'.join(body)}}}"
 
 
 def sha(s: str) -> str:
@@ -60,7 +60,7 @@ def beaufort():
     title = "Hugis ng Lihim"
     key = rng.choice(["BISLIT", "PUNTO", "LANGIT", "KURYENTE", "SILIP"])
     flag = flag_for(title, rng)
-    body = flag[len("PASOK{"):-1]
+    body = flag[len("BANDILA{"):-1]
     cipher = "".join(
         chr((ord(key[i % len(key)]) - ord(c)) % 26 + 65) for i, c in enumerate(body)
     )
@@ -129,7 +129,7 @@ def xor_crib():
     title = "Susi ng Kahapon"
     flag = flag_for(title, rng)
     key = "".join(rng.choice(string.ascii_uppercase) for _ in range(5))
-    crib = "PASOK{"
+    crib = "BANDILA{"
     ct = bytes(a ^ b for a, b in zip(crib.encode(), (key * 10).encode()))
     full = bytes(a ^ b for a, b in zip(flag.encode(), (key * 40).encode()))
     return {
@@ -164,7 +164,7 @@ for c in challenges:
     c["flag_sha256"] = sha(c["flag"])
 
 manifest = {
-    "league": "PASOK",
+    "league": "BANDILA",
     "batch": "Lote 001",
     "batch_id": 1,
     "drop_at": "2026-12-11T20:00:00+08:00",

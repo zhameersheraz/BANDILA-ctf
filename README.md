@@ -1,9 +1,9 @@
-# PASOK
+# BANDILA
 
 A weekly CTF league for the Philippines. One batch of three challenges every week, built from
 techniques that were solved in real CTFs, with a live board and a write-up when the batch closes.
 
-Live site: https://pasok.tampugao.workers.dev
+Live site: https://bandila.pages.dev
 
 ## How a week works
 
@@ -34,13 +34,13 @@ Pointer Overflow 2026 set he solved alone.
 
 ## Running it
 
-The site is a Cloudflare Worker: static assets for the pages, and three API routes for the flag
-check, the board and the feed. Scores live in Workers KV.
+The site is Cloudflare Pages: static assets for the pages, and Pages Functions for the three
+API routes. Scores live in Workers KV.
 
 ```
 npm install
-npx wrangler dev          # local, with a local KV
-npx wrangler deploy       # live
+npx wrangler pages dev public   # local, with a local KV
+npx wrangler pages deploy       # live
 ```
 
 ## Adding a week
@@ -50,7 +50,7 @@ flag into the site, only its sha256.
 
 ```
 python tools/gen_drop.py
-npx wrangler deploy
+npx wrangler pages deploy
 ```
 
 Then edit `public/data/drop.json` for the batch name and the dates, and the new instances and
@@ -59,7 +59,7 @@ their hashes are in place.
 ## The API
 
 ```
-POST /api/solve        {"id": "hugis-ng-lihim", "handle": "zham", "flag": "PASOK{...}"}
+POST /api/solve        {"id": "hugis-ng-lihim", "handle": "zham", "flag": "BANDILA{...}"}
 GET  /api/leaderboard  the board and the number of solves
 GET  /api/feed         the last twelve solves
 ```
@@ -70,9 +70,10 @@ generator, and the page only ever gets the ciphertext.
 ## Layout
 
 ```
-public/          the site, style.css and app.js hold the whole design
-public/data/     drop.json, the batch manifest
-src/index.js     the worker: flag check, leaderboard, feed
-src/flags.js     sha256 of each flag, generated
-tools/           the generator
+public/              the site, style.css and app.js hold the whole design
+public/data/         drop.json, the batch manifest
+functions/api/       the Pages Functions: solve, leaderboard, feed
+src/shared.js        the helpers they share
+src/flags.js         sha256 of each flag, generated
+tools/               the generator
 ```

@@ -1,6 +1,6 @@
 // sha256 of each flag, the flag itself never leaves the generator.
 export default {
-  "hugis-ng-lihim": "7163854202096e6035fc6071d0ce0cb19da18a25be8532aff560d0e4c6407d40",
-  "selyo-ng-tagapagamos": "c978fd7a6df737549bb684bfc57909f0bf79ac0c2d128059706c63421624a89c",
-  "susi-ng-kahapon": "b95791feb7e9b090fa45e4895da694348063c809e7922df1db27b896d3953f57"
+  "hugis-ng-lihim": "54faa6d136f36374abbbd07abd5c20f2fab0d3dd4a01c4a495105eddf3482082",
+  "selyo-ng-tagapagamos": "58f7e3862cd8b3865fc07fa4d62a1f13e04da2a14553b94fb1efb4576c5647b4",
+  "susi-ng-kahapon": "e3c0b0ff6198b732b1defeb6cbecd19a5b3e32668e806c338c055cfc9d15c5e6"
 };

@@ -1,13 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "pasok",
-	"main": "src/index.js",
+	"name": "bandila",
 	"compatibility_date": "2026-11-29",
-	"assets": {
-		"directory": "public",
-		"binding": "ASSETS",
-		"not_found_handling": "single-page-application"
-	},
+	"pages_build_output_dir": "public",
 	"kv_namespaces": [
 		{
 			"binding": "SCORES",

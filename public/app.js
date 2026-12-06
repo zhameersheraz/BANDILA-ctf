@@ -1,11 +1,11 @@
-/* PASOK front end.
-   The dial is the one control. It sets the page palette, the display type and
-   which challenges the catalogue shows, then the live panel and the flag
-   form read from the same drop file.
+/* BANDILA front end.
+   The dial is the one control. It sets the heat colour of the page, how
+   hard the display type leans, and which challenges the catalogue shows,
+   then the live panel and the flag form read from the same drop file.
 */
 
 const HEAT_WORDS = [
-  "malakas pa",
+  "malamig pa",
   "mainit pa",
   "mainit na",
   "nasisiwal",
@@ -17,32 +17,26 @@ const HEAT_WORDS = [
   "kamat",
 ];
 
-const PALETTES = [
-  { max: 2, ground: "#ffd400", accent: "#2fb8b0" },
-  { max: 4, ground: "#ffb62b", accent: "#ff85c0" },
-  { max: 6, ground: "#ff8a3d", accent: "#ffd400" },
-  { max: 8, ground: "#ff5b3d", accent: "#fff7e6" },
-  { max: 10, ground: "#ff3b3b", accent: "#2fb8b0" },
-];
+// The ramp runs cold to hot in five steps, the dial picks one of them.
+const RAMP = ["--hot-1", "--hot-2", "--hot-3", "--hot-4", "--hot-5"];
 
 const state = {
   drop: null,
-  dial: 2,
+  dial: 1,
 };
 
 const $ = (id) => document.getElementById(id);
 
-function paletteFor(heat) {
-  for (const p of PALETTES) if (heat <= p.max) return p;
-  return PALETTES[PALETTES.length - 1];
+function stepFor(heat) {
+  const index = Math.min(RAMP.length - 1, Math.floor((heat - 1) / 2));
+  return RAMP[index];
 }
 
 function paint(heat) {
-  const p = paletteFor(heat);
   const root = document.documentElement;
-  root.style.setProperty("--hot", String(heat));
-  root.style.setProperty("--ground", p.ground);
-  root.style.setProperty("--accent", p.accent);
+  const colour = stepFor(heat);
+  root.style.setProperty("--heat", String(heat));
+  root.style.setProperty("--heat-colour", `var(${colour})`);
 
   const word = HEAT_WORDS[Math.min(heat, HEAT_WORDS.length) - 1];
   $("dialRead").textContent = `Init ${heat} · ${word}`;
@@ -51,7 +45,9 @@ function paint(heat) {
   scale.innerHTML = "";
   for (let i = 1; i <= 10; i++) {
     const cell = document.createElement("span");
-    if (i <= heat) cell.className = "on";
+    if (i <= heat) {
+      cell.style.background = `var(${stepFor(i)})`;
+    }
     scale.appendChild(cell);
   }
 
@@ -60,14 +56,14 @@ function paint(heat) {
     const h = 130 * (heat / 10);
     fill.setAttribute("height", String(h));
     fill.setAttribute("y", String(166 - h));
-    fill.setAttribute("fill", p.accent);
+    fill.setAttribute("fill", `var(${colour})`);
   }
 
   renderBotes();
 }
 
 function heatChip(c) {
-  return `<span class="heat-chip">Init ${c.heat} / 10</span>`;
+  return `<span class="heat-chip" style="background: var(${stepFor(c.heat)})">Init ${c.heat} / 10</span>`;
 }
 
 function renderBotes() {
@@ -103,6 +99,24 @@ function renderBotes() {
     shown === state.drop.challenges.length
       ? `${shown} na bote`
       : `${shown} na bote mula sa ${state.drop.challenges.length}, init ${state.dial}`;
+}
+
+/** The time left before the batch closes. */
+function renderCountdown() {
+  if (!state.drop || !state.drop.closes_at) return;
+  const left = new Date(state.drop.closes_at).getTime() - Date.now();
+  const el = $("closes");
+  if (left <= 0) {
+    el.textContent = "Sarado na ang lote";
+    return;
+  }
+  const days = Math.floor(left / 86400000);
+  const hours = Math.floor((left % 86400000) / 3600000);
+  const mins = Math.floor((left % 3600000) / 60000);
+  el.textContent =
+    days > 0
+      ? `Nagsasara sa ${days} araw ${hours} oras`
+      : `Nagsasara sa ${hours} oras ${mins} minuto`;
 }
 
 function renderFeed(items) {
@@ -155,7 +169,7 @@ function buildTicker() {
     "Walang bayad",
     "Lote 001",
     "450 puntos",
-    "Isang flag, isang linggo",
+    "Isang bandila, isang linggo",
     "Three bottles, one week",
     "Sulat mula sa tunay na CTF",
     "Isang bandila, isang linggo",
@@ -224,6 +238,9 @@ async function boot() {
   const res = await fetch("/data/drop.json");
   state.drop = await res.json();
 
+  $("batchTag").textContent = `${state.drop.batch} · Linggo ${state.drop.batch_id}`;
+  $("batchName").textContent = state.drop.batch;
+
   const dial = $("dial");
   dial.addEventListener("input", () => {
     state.dial = Number(dial.value);
@@ -234,8 +251,10 @@ async function boot() {
 
   buildForm();
   paint(state.dial);
+  renderCountdown();
   poll();
   setInterval(poll, 5000);
+  setInterval(renderCountdown, 30000);
 }
 
 boot();
