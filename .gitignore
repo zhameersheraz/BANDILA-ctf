@@ -9,3 +9,7 @@ dev*.log
 __pycache__/
 tail.log.err
 
+src/index.js
+tools/dbg.py
+tools/rename.py
+
